@@ -17,7 +17,9 @@ function Navbar() {
       {' | '}
       <Link to="/spaces/book">Book a Space</Link>
       {' | '}
-      <span>Reading List: {readingList.length}</span>
+      <Link to="/reading-list">
+  Reading List ({readingList.length})
+</Link>
 
       {readingList.length > 0 && (
         <button

@@ -4,6 +4,7 @@ import BookDetail from './pages/BookDetail'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import SpaceBookingPage from './pages/SpaceBookingPage'
+import ReadingListPage from './pages/ReadingListPage'
 import Navbar from './components/Navbar'
 import ProtectedRoute from './components/ProtectedRoute'
 import { ReadingListProvider } from './context/ReadingListContext'
@@ -28,6 +29,14 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+  path="/reading-list"
+  element={
+    <ProtectedRoute>
+      <ReadingListPage />
+    </ProtectedRoute>
+  }
+/>
       </Routes>
     </ReadingListProvider>
   )
