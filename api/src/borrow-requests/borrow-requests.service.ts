@@ -96,7 +96,8 @@ export class BorrowRequestsService {
         )
       }
 
-      fineAmount = calculateFine(dueDate, returnDate, 5)
+      const fineRate = Number(process.env.FINE_RATE_PER_DAY ?? 5)
+fineAmount = calculateFine(dueDate, returnDate, fineRate)
       returnedAt = returnDate
     }
 
