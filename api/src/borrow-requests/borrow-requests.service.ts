@@ -1,3 +1,4 @@
+
 import {
   Injectable,
   NotFoundException,
@@ -7,6 +8,7 @@ import { PrismaService } from '../prisma/prisma.service.js'
 import { CreateBorrowRequestDto } from './dto/create-borrow-request.dto.js'
 import { UpdateBorrowRequestDto } from './dto/update-borrow-request.dto.js'
 import { calculateFine } from './fine-calculator.js'
+
 @Injectable()
 export class BorrowRequestsService {
   constructor(private readonly prisma: PrismaService) {}
@@ -82,7 +84,11 @@ export class BorrowRequestsService {
 
     let fineAmount = request.fineAmount
     let returnedAt = request.returnedAt
-const dueDate = dto.dueDate ? new Date(dto.dueDate) : request.dueDate
+
+    const dueDate = dto.dueDate
+      ? new Date(dto.dueDate)
+      : request.dueDate
+
     if (isReturned) {
       if (dueDate === null) {
         throw new BadRequestException(
@@ -97,12 +103,19 @@ const dueDate = dto.dueDate ? new Date(dto.dueDate) : request.dueDate
     return this.prisma.borrowRequest.update({
       where: { id },
       data: {
-  status: dto.status,
-  dueDate,
+        status: dto.status,
+        dueDate,
         ...(isReturned ? { fineAmount, returnedAt } : {}),
       },
       include: {
-        user: true,
+        user: {
+          select: {
+            id: true,
+            name: true,
+            email: true,
+            role: true,
+          },
+        },
         book: true,
       },
     })
